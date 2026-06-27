@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rocky's — Pizza, Burgers &amp; Shawarma in Chenab Nagar, Rabwah</title>
+<meta name="description" content="Rocky's: wood-fired pizza, zinger burgers, shawarma and more in Chenab Nagar, Rabwah. All-you-can-eat, kids' menu, cash only. 3.9★ from 371 Google reviews." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#1B140E;
+    --char-soft:#271B12;
+    --crust:#F4E8C9;
+    --paper:#FBF3E2;
+    --tomato:#C5402A;
+    --tomato-deep:#8F2C1B;
+    --cheese:#E7A23B;
+    --basil:#56704A;
+    --smoke:#6E5E4E;
+    --ink:#241A12;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--crust);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .skip-link{
+    position:absolute; left:-9999px; top:0;
+    background:var(--cheese); color:var(--char); padding:10px 16px;
+    font-family:var(--font-mono); font-size:0.85rem; z-index:200;
+  }
+  .skip-link:focus{left:8px; top:8px;}
+
+  :focus-visible{
+    outline:3px solid var(--cheese);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- Top ticker ---------- */
+  .ticker{
+    background:var(--char);
+    color:var(--crust);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:1px solid rgba(244,232,201,0.12);
+  }
+  .ticker__track{
+    display:inline-flex;
+    align-items:center;
+    gap:36px;
+    padding:9px 0;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    animation:scrollTicker 26s linear infinite;
+    will-change:transform;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker{overflow-x:auto;}
+    .ticker__track{animation:none;}
+  }
+  .ticker__track span{color:var(--cheese);}
+  @keyframes scrollTicker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.5rem;
+    letter-spacing:0.01em;
+    text-decoration:none;
+  }
+  .brand span{color:var(--tomato);}
+  .header-call{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    text-decoration:none;
+    border:1.5px solid var(--char);
+    padding:8px 14px;
+    border-radius:999px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .header-call:hover{background:var(--char); color:var(--crust);}
+  .header-call svg{width:14px; height:14px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--char);
+    color:var(--crust);
+    padding:64px 0 88px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(231,162,59,0.16), transparent 38%),
+      radial-gradient(circle at 86% 78%, rgba(197,64,42,0.22), transparent 42%);
+    pointer-events:none;
+  }
+  .hero__inner{
+    position:relative;
+    display:grid;
+    gap:28px;
+    max-width:760px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--cheese);
+    margin:0;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:clamp(3.2rem, 11vw, 6.4rem);
+    line-height:0.92;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .hero__tagline{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--cheese);
+    margin:-12px 0 0;
+  }
+  .hero p.lede{
+    font-size:1.08rem;
+    max-width:520px;
+    color:rgba(244,232,201,0.86);
+    margin:0;
+  }
+  .badge-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:4px;
+  }
+  .badge{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:7px 13px;
+    border-radius:999px;
+    border:1px solid rgba(244,232,201,0.3);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .badge--rating{
+    background:var(--cheese);
+    color:var(--char);
+    border-color:var(--cheese);
+    font-weight:700;
+  }
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:8px;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:6px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border:1.5px solid transparent;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn--primary{
+    background:var(--tomato);
+    color:var(--paper);
+    box-shadow:0 6px 0 var(--tomato-deep);
+  }
+  .btn--primary:hover{box-shadow:0 8px 0 var(--tomato-deep);}
+  .btn--ghost{
+    background:transparent;
+    color:var(--crust);
+    border-color:rgba(244,232,201,0.4);
+  }
+  .btn--ghost:hover{border-color:var(--crust);}
+  .btn svg{width:15px; height:15px; flex-shrink:0;}
+
+  /* ---------- Section heading shared ---------- */
+  .section{padding:80px 0;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(2rem, 5vw, 2.8rem);
+    margin:6px 0 0;
+  }
+  .section-head .eyebrow{color:var(--tomato);}
+  .section-head p{
+    max-width:340px;
+    color:var(--smoke);
+    margin:0;
+    font-size:0.95rem;
+  }
+
+  /* ---------- Ticket (signature element) ---------- */
+  .ticket-section{
+    background:var(--char-soft);
+    padding:72px 0 90px;
+    display:flex;
+    justify-content:center;
+  }
+  .ticket{
+    background:var(--paper);
+    color:var(--ink);
+    width:min(420px, 88vw);
+    padding:34px 28px 30px;
+    position:relative;
+    transform:rotate(-1.1deg);
+    box-shadow:0 24px 50px rgba(0,0,0,0.35);
+  }
+  .ticket::before,
+  .ticket::after{
+    content:"";
+    position:absolute;
+    left:0; right:0;
+    height:14px;
+    background-image:
+      linear-gradient(135deg, var(--char-soft) 25%, transparent 25%),
+      linear-gradient(225deg, var(--char-soft) 25%, transparent 25%);
+    background-position:bottom left, bottom left;
+    background-size:16px 16px;
+    background-repeat:repeat-x;
+  }
+  .ticket::before{top:-1px;}
+  .ticket::after{bottom:-13px; transform:rotate(180deg);}
+  .ticket__head{
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border-bottom:1px dashed var(--smoke);
+    padding-bottom:14px;
+    margin-bottom:14px;
+  }
+  .ticket__head strong{
+    display:block;
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    text-transform:none;
+    letter-spacing:0;
+    margin-bottom:4px;
+  }
+  .ticket__meta{display:flex; justify-content:space-between; color:var(--smoke); margin-top:6px;}
+  .ticket__row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    padding:7px 0;
+  }
+  .ticket__row span:first-child{flex:1;}
+  .ticket__row span:last-child{color:var(--tomato-deep); font-weight:700; text-align:right;}
+  .ticket__divider{border-top:1px dashed var(--smoke); margin:12px 0;}
+  .ticket__foot{
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--smoke);
+    margin-top:8px;
+  }
+
+  /* ---------- Menu board ---------- */
+  .menu-categories{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:48px;
+  }
+  @media (min-width:860px){
+    .menu-categories{grid-template-columns:repeat(3, 1fr);}
+  }
+  .menu-cat__label{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--tomato);
+    border-bottom:2px solid var(--char);
+    padding-bottom:10px;
+    margin-bottom:18px;
+  }
+  .menu-item{
+    padding:14px 0;
+    border-bottom:1px solid rgba(27,20,14,0.12);
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item__name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.08rem;
+    margin:0 0 4px;
+  }
+  .menu-item__note{
+    margin:0;
+    font-size:0.88rem;
+    color:var(--smoke);
+  }
+
+  /* ---------- Insider tip ---------- */
+  .tip{
+    background:var(--basil);
+    color:var(--paper);
+    border-radius:10px;
+    padding:28px 30px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    margin-top:56px;
+  }
+  .tip svg{width:26px; height:26px; flex-shrink:0; margin-top:2px;}
+  .tip strong{display:block; font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px; opacity:0.85;}
+  .tip p{margin:0; font-size:1rem;}
+
+  /* ---------- Reviews ---------- */
+  .reviews-section{background:var(--char); color:var(--crust);}
+  .reviews-section .section-head p{color:rgba(244,232,201,0.7);}
+  .review-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  @media (min-width:760px){
+    .review-grid{grid-template-columns:repeat(3, 1fr);}
+  }
+  .review-card{
+    background:var(--paper);
+    color:var(--ink);
+    padding:24px 22px;
+    border-radius:4px;
+    transform:rotate(-0.6deg);
+    box-shadow:0 12px 24px rgba(0,0,0,0.28);
+  }
+  .review-card:nth-child(2){transform:rotate(0.7deg);}
+  .review-card:nth-child(3){transform:rotate(-0.3deg);}
+  .review-card__stars{color:var(--cheese); font-size:1rem; letter-spacing:2px; margin-bottom:10px;}
+  .review-card p{margin:0 0 12px; font-size:0.96rem;}
+  .review-card__by{font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--smoke);}
+  .rating-summary{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-top:44px;
+    font-family:var(--font-mono);
+    flex-wrap:wrap;
+  }
+  .rating-summary .big{font-family:var(--font-display); font-size:2.6rem; font-weight:800; color:var(--cheese);}
+  .rating-summary .small{font-size:0.85rem; color:rgba(244,232,201,0.75);}
+
+  /* ---------- Visit us ---------- */
+  .visit{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:36px;
+  }
+  @media (min-width:860px){
+    .visit{grid-template-columns:1fr 1.1fr;}
+  }
+  .visit-list{list-style:none; margin:0; padding:0; display:grid; gap:20px;}
+  .visit-list li{display:flex; gap:14px; align-items:flex-start;}
+  .visit-list svg{width:20px; height:20px; flex-shrink:0; margin-top:3px; color:var(--tomato);}
+  .visit-list strong{display:block; font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--smoke); margin-bottom:3px;}
+  .visit-list span{font-size:1.02rem;}
+  .map-frame{
+    width:100%;
+    height:320px;
+    border:0;
+    border-radius:8px;
+    filter:saturate(0.85) contrast(1.02);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--char-soft);
+    color:rgba(244,232,201,0.7);
+    padding:40px 0 28px;
+  }
+  .footer-inner{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:20px;
+    align-items:center;
+  }
+  .footer-brand{font-family:var(--font-display); font-weight:800; font-size:1.2rem; color:var(--crust);}
+  footer .footer-meta{font-family:var(--font-mono); font-size:0.74rem; line-height:1.7;}
+  footer a{text-decoration:none; border-bottom:1px solid rgba(244,232,201,0.3);}
+</style>
+</head>
+<body>
+
+<a href="#menu" class="skip-link">Skip to menu</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>★ CASH ONLY</span> · ALL-YOU-CAN-EAT · <span>KIDS' MENU</span> · OPEN DAILY TILL 11:45 PM · <span>★ CASH ONLY</span> · ALL-YOU-CAN-EAT · <span>KIDS' MENU</span> · OPEN DAILY TILL 11:45 PM ·
+    <span>★ CASH ONLY</span> · ALL-YOU-CAN-EAT · <span>KIDS' MENU</span> · OPEN DAILY TILL 11:45 PM · <span>★ CASH ONLY</span> · ALL-YOU-CAN-EAT · <span>KIDS' MENU</span> · OPEN DAILY TILL 11:45 PM ·
+  </div>
+</div>
+
+<header class="site-header">
+  <a href="#top" class="brand">Rocky<span>'</span>s</a>
+  <a class="header-call" href="tel:+923371600118">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.31 1.6.57 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.14a2 2 0 0 1 2.11-.45c.76.26 1.55.45 2.36.57A2 2 0 0 1 22 16.92z"/></svg>
+    0337 1600118
+  </a>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero__inner">
+    <p class="eyebrow">Chenab Nagar · Rabwah, Punjab</p>
+    <h1>Rocky's</h1>
+    <p class="hero__tagline">where food meets elegance</p>
+    <p class="lede">Pizza off the crust, zinger burgers stacked tall, and shawarma rolled for the road — all on Aqsa Road, open every night till 11:45.</p>
+    <div class="badge-row">
+      <span class="badge badge--rating">★ 3.9 · 371 reviews</span>
+      <span class="badge">Cash only</span>
+      <span class="badge">All-you-can-eat</span>
+      <span class="badge">Kids' menu</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="tel:+923371600118">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.31 1.6.57 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.14a2 2 0 0 1 2.11-.45c.76.26 1.55.45 2.36.57A2 2 0 0 1 22 16.92z"/></svg>
+        Call to order
+      </a>
+      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Masroor%20Plaza%20Aqsa%20Road%20Chenab%20Nagar%20Rabwah%20Pakistan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Get directions
+      </a>
+      <a class="btn btn--ghost" href="#menu">See the board ↓</a>
+    </div>
+  </div>
+</section>
+
+<div class="ticket-section">
+  <div class="ticket">
+    <div class="ticket__head">
+      <strong>Rocky's Fast Food</strong>
+      No. 037 — Chenab Nagar
+      <div class="ticket__meta" id="ticketMeta">
+        <span id="ticketDate">—</span>
+        <span id="ticketTime">—</span>
+      </div>
+    </div>
+    <div class="ticket__row"><span>1× Pizza of the Day</span><span>STILL HOT</span></div>
+    <div class="ticket__row"><span>1× Rocky Crust Pizza</span><span>HOUSE FAVORITE</span></div>
+    <div class="ticket__row"><span>1× Zinger Beast Burger</span><span>MOST ORDERED</span></div>
+    <div class="ticket__row"><span>1× Loaded Fries</span><span>ADD-ON</span></div>
+    <div class="ticket__divider"></div>
+    <p class="ticket__foot">Whatever you order — come hungry</p>
+  </div>
+</div>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">The board</p>
+        <h2>17 items, no filler</h2>
+      </div>
+      <p>Pizza, burgers, wraps and a few sides that don't get talked about enough. No listed prices — everything sits between Rs 1–1,000 a head, and it's cash only at the counter.</p>
+    </div>
+
+    <div class="menu-categories">
+      <div>
+        <p class="menu-cat__label">Pizzas</p>
+        <div class="menu-item"><p class="menu-item__name">Pizza of the Day</p><p class="menu-item__note">Chef's pick, changes daily — ask what's hot.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Rocky Crust Pizza</p><p class="menu-item__note">The house crust, done the Rocky's way.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Malai Boti Pizza</p><p class="menu-item__note">Malai boti chunks over melted cheese.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Royal Crust &amp; Tikka Flavour</p><p class="menu-item__note">Tikka-spiced and built for sharing.</p></div>
+      </div>
+
+      <div>
+        <p class="menu-cat__label">Burgers, Wraps &amp; Shawarma</p>
+        <div class="menu-item"><p class="menu-item__name">Zinger Cheese Burger &amp; Chicken Shawarma</p><p class="menu-item__note">Crispy zinger, melted cheese, shawarma alongside.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Juicy Burger</p><p class="menu-item__note">Classic, simple, exactly what it says.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Zinger Burger Paratha Roll</p><p class="menu-item__note">Zinger filling, rolled up in paratha.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Zinger Burger &amp; Fries with Cheese</p><p class="menu-item__note">The combo — burger, fries, extra cheese.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Zinger Burger Meal</p><p class="menu-item__note">Burger, sides and a drink — sorted.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Cheesy Mexican Shawarma</p><p class="menu-item__note">Shawarma with a Mexican-spiced, cheesy twist.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Zinger Beast Burger</p><p class="menu-item__note">The biggest burger on the board.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Chicken Burger</p><p class="menu-item__note">A Rocky's staple, no introduction needed.</p></div>
+      </div>
+
+      <div>
+        <p class="menu-cat__label">Sides &amp; More</p>
+        <div class="menu-item"><p class="menu-item__name">Loaded Fries</p><p class="menu-item__note">Fries piled high with toppings.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Wings</p><p class="menu-item__note">Fried hot, served fast.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Lasagna</p><p class="menu-item__note">Layered, baked, off the usual fast-food menu.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Mayo Fries with Cheese</p><p class="menu-item__note">Fries, mayo, cheese — simple math.</p></div>
+        <div class="menu-item"><p class="menu-item__name">Macaroni</p><p class="menu-item__note">Creamy macaroni for something different.</p></div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <div>
+        <strong>Insider tip</strong>
+        <p>Swing by around noon — Rocky's is usually quiet then, and most orders are in and out in about 10 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Word on the street</p>
+        <h2>From the regulars</h2>
+      </div>
+      <p>A few notes from Google reviewers, in their own (paraphrased) words.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-card__stars">★★★★☆</div>
+        <p>Came in for the pizza and burgers — loved the taste, and the atmosphere stood out just as much.</p>
+        <p class="review-card__by">Google reviewer</p>
+      </div>
+      <div class="review-card">
+        <div class="review-card__stars">★★★☆☆</div>
+        <p>Atmosphere was a clear highlight on this visit, even if the food itself was just average.</p>
+        <p class="review-card__by">Google reviewer</p>
+      </div>
+      <div class="review-card">
+        <div class="review-card__stars">★★★★★</div>
+        <p>Still thinking about a chicken tikka pizza from a visit the year before — calls it amazing.</p>
+        <p class="review-card__by">Google reviewer</p>
+      </div>
+    </div>
+
+    <div class="rating-summary">
+      <span class="big">3.9</span>
+      <span class="small">out of 5, from 371 Google reviews<br>Reported on by 21 people nearby</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap visit">
+    <div>
+      <div class="section-head" style="margin-bottom:28px;">
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2>Visit Rocky's</h2>
+        </div>
+      </div>
+      <ul class="visit-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong>Address</strong><span>Masroor Plaza, Aqsa Rd, Chenab Nagar, Rabwah, Punjab, Pakistan</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.31 1.6.57 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.14a2 2 0 0 1 2.11-.45c.76.26 1.55.45 2.36.57A2 2 0 0 1 22 16.92z"/></svg>
+          <div><strong>Phone</strong><span><a href="tel:+923371600118">0337 1600118</a></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><strong>Hours</strong><span>Open daily, closes 11:45 PM</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <div><strong>Payment</strong><span>Cash only at the counter</span></div>
+        </li>
+      </ul>
+      <a class="btn btn--primary" style="margin-top:28px;" href="https://www.google.com/maps/search/?api=1&query=Masroor%20Plaza%20Aqsa%20Road%20Chenab%20Nagar%20Rabwah%20Pakistan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Open in Google Maps
+      </a>
+    </div>
+    <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Map showing Rocky's location in Chenab Nagar, Rabwah"
+      src="https://www.google.com/maps?q=Masroor+Plaza+Aqsa+Road+Chenab+Nagar+Rabwah+Pakistan&output=embed">
+    </iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-brand">Rocky's</div>
+      <div class="footer-meta">
+        Masroor Plaza, Aqsa Rd, Chenab Nagar, Rabwah<br>
+        <a href="tel:+923371600118">0337 1600118</a> · Open daily, closes 11:45 PM
+      </div>
+    </div>
+    <div class="footer-meta" id="footerYear">© Rocky's</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var now = new Date();
+    var dateEl = document.getElementById('ticketDate');
+    var timeEl = document.getElementById('ticketTime');
+    if(dateEl) dateEl.textContent = now.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+    if(timeEl) timeEl.textContent = now.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+
+    var yearEl = document.getElementById('footerYear');
+    if(yearEl) yearEl.textContent = '© ' + now.getFullYear() + ' Rocky\'s, Chenab Nagar';
+  })();
+</script>
+
+</body>
+</html>
